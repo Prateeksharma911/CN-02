@@ -10,6 +10,8 @@ headers = {
     'x-rapidapi-host': "imdb8.p.rapidapi.com",
     'x-rapidapi-key': "da27635acemsh1b711f00b50d60ap151737jsn1127a9f4ec73"
     }
+os.remove(textfile.name) # only if it's an intermediate
+
 
 try:
     response = requests.request("GET", url, headers=headers, params=querystring)
@@ -18,7 +20,7 @@ try:
         movielist=movielist['d'][0]['id']
 
         url = "https://www.imdb.com/title/{mname}/".format(mname=movielist)
-
+        os.chdir(base[0])
         from bs4 import BeautifulSoup as Soup
 
         movierating = requests.request("GET",url)
